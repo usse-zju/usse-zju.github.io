@@ -20,10 +20,19 @@
     }
     main { width: min(100%, 58rem); padding: 3rem clamp(1.25rem, 5vw, 3rem) 5rem; }
     h1 { margin: 0; font-weight: 600; }
-    .brand {
+    .masthead, .brand {
       display: flex;
       justify-content: center;
       align-items: center;
+    }
+    .masthead { gap: clamp(1.25rem, 3vw, 2rem); }
+    .university {
+      width: clamp(11.25rem, 23vw, 13.75rem);
+      height: auto;
+    }
+    .brand {
+      border-left: 1px solid #c7d6de;
+      padding-left: clamp(1.25rem, 3vw, 2rem);
       gap: .22em;
       font-size: clamp(2.65rem, 6vw, 3.75rem);
       line-height: 1;
@@ -56,20 +65,29 @@
       background: #00868d;
     }
     @media (min-width: 54rem) { .title span { display: block; } }
+    @media (max-width: 32rem) {
+      .masthead { flex-direction: column; gap: 1.6rem; }
+      .brand { border-left: 0; padding-left: 0; }
+      .title { margin-top: 1.25rem; }
+      main { padding-block: 2rem 3rem; }
+    }
     @media (max-height: 560px) { main { padding-block: 1.75rem; } }
   </style>
 </head>
 <body>
   <main>
     <h1>
-      <span class="brand">
-        <svg viewBox="0 0 72 62" aria-hidden="true" fill="none" stroke-width="4" stroke-linecap="round">
-          <circle cx="36" cy="9" r="4.5" fill="#102e46"/>
-          <path d="M26 21a16 16 0 0 0 20 0" stroke="#102e46"/>
-          <path d="M16 32a31 31 0 0 0 40 0" stroke="#076c86"/>
-          <path d="M6 43a46 46 0 0 0 60 0" stroke="#009c9d"/>
-        </svg>
-        USSE
+      <span class="masthead">
+        <img class="university" src="zhejiang-university.png" width="406" height="127" alt="Zhejiang University">
+        <span class="brand">
+          <svg viewBox="0 0 72 62" aria-hidden="true" fill="none" stroke-width="4" stroke-linecap="round">
+            <circle cx="36" cy="9" r="4.5" fill="#102e46"/>
+            <path d="M26 21a16 16 0 0 0 20 0" stroke="#102e46"/>
+            <path d="M16 32a31 31 0 0 0 40 0" stroke="#076c86"/>
+            <path d="M6 43a46 46 0 0 0 60 0" stroke="#009c9d"/>
+          </svg>
+          USSE
+        </span>
       </span>
       <span class="title"><span>Underwater Sonar SLAM in Structured Environments</span> via Gaussian Representation and Registration of Regions and Constraint Adaptation</span>
     </h1>
